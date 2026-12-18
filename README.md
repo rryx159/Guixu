@@ -6,7 +6,18 @@
 
 > **源码公开，个人非商业使用免费。** 源码和发行版均采用 [PolyForm Noncommercial 1.0.0](LICENSE)。禁止商业使用。机构使用范围及分发条款请参阅许可证和 [NOTICE.txt](NOTICE.txt)。
 
+## 90 秒看懂归序
+
+https://github.com/user-attachments/assets/2dfbebf9-3be7-4cc9-bc41-d27b8e562ccb
+
+[下载原片（1080p · 60 帧/秒 · 约 83 MB）](https://github.com/rryx159/Guixu/releases/download/v1.0.0/Guixu-v1.0.0-1080p60.mp4)
+
+<details>
+<summary>查看归序主界面截图</summary>
+
 ![归序主界面，左侧为分区画布，右侧为文件类型和后缀设置](docs/settings.png)
+
+</details>
 
 ## 第一次使用
 

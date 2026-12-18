@@ -1,0 +1,9 @@
+<UserControl x:Class="DesktopOrganizer.Windows.MotionPanel"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ IsHitTestVisible="False" Focusable="False" Background="Transparent">
+    <!-- The board uses Shell screen pixels. Only the Viewbox converts to WPF units. -->
+    <Viewbox Stretch="Fill">
+        <Canvas x:Name="Board" ClipToBounds="True"/>
+    </Viewbox>
+</UserControl>

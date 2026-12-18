@@ -1,0 +1,21 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+*.pdb
+*.exe
+*.zip
+*.tmp
+*.log
+.env
+.env.*
+发布打包/
+归序 V1.0/
+local-preview/
+layout-v*.json
+archives-v*.json
+pins-v*.json
+icon-colors.json
+settings-v*.json

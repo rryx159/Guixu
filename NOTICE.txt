@@ -1,0 +1,10 @@
+归序 Guixu · V1.0
+
+Required Notice: Copyright (c) 2026 Guixu contributors
+
+归序的源码和发行版采用 PolyForm Noncommercial License 1.0.0。
+个人可以免费用于非商业用途，包括学习、修改和分享。请勿将本项目用于商业目的。
+分发副本或修改版时，请保留以上 Required Notice 和许可证原文或链接。
+完整许可范围、机构使用条款及其他条件见 LICENSE。
+
+https://polyformproject.org/licenses/noncommercial/1.0.0.txt

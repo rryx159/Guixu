@@ -1,0 +1,106 @@
+<Window x:Class="DesktopOrganizer.Windows.LibraryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="归序" Width="820" Height="616" MinWidth="700" MinHeight="490"
+        WindowStartupLocation="CenterOwner" FontFamily="Microsoft YaHei UI" FontSize="14"
+        Foreground="#182942" Background="#F3F6FB" UseLayoutRounding="True">
+    <Grid x:Name="Surface" Background="#F3F6FB">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Border Background="White" Padding="24,17" BorderBrush="#DEE5EF" BorderThickness="0,0,0,1">
+            <StackPanel>
+                <TextBlock x:Name="Heading" FontSize="21" FontWeight="Bold"/>
+                <TextBlock x:Name="Hint" Style="{DynamicResource Muted}" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+        <Border x:Name="PinPage" Grid.Row="1" Margin="20,16" Style="{DynamicResource Panel}" Padding="18,14" Visibility="Collapsed">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                    <CheckBox x:Name="OnlyPinned" DockPanel.Dock="Right" Content="只看已固定" Margin="16,0,4,0" Click="FilterPins"/>
+                    <TextBlock Text="搜索图标" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <TextBox x:Name="Search" TextChanged="FilterPins" AutomationProperties.Name="搜索图标"/>
+                </DockPanel>
+                <Border DockPanel.Dock="Top" Background="#EEF3FC" CornerRadius="6" Padding="12,8">
+                    <TextBlock x:Name="Count" Foreground="#3E587D" FontSize="13"/>
+                </Border>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="IconList"/>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+        <Grid x:Name="ArchivePage" Grid.Row="1" Margin="20,16" Visibility="Collapsed">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+            <DockPanel Margin="0,0,0,14">
+                <TextBlock Text="存档名称" FontWeight="SemiBold" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                <Button x:Name="Capture" DockPanel.Dock="Right" Content="保存当前桌面" Click="CaptureClick"
+                        Foreground="#2155CE" Background="#EDF3FF" BorderBrush="#BBD1FF" Margin="10,0,0,0"/>
+                <Grid>
+                    <TextBox x:Name="LayoutName" MaxLength="32" TextChanged="NameChanged" AutomationProperties.Name="存档名称"/>
+                    <TextBlock x:Name="Placeholder" Text="例如，工作桌面" Foreground="#7C8DA7" Margin="12,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                </Grid>
+            </DockPanel>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="224"/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <Border Style="{DynamicResource Panel}" Padding="10">
+                    <DockPanel>
+                        <Button x:Name="Delete" DockPanel.Dock="Bottom" Content="删除选中存档" Margin="0,10,0,0" Foreground="#9D364C" Click="DeleteClick"/>
+                        <TextBlock Text="我的存档" FontWeight="SemiBold" FontSize="15" DockPanel.Dock="Top" Margin="8,3,0,9"/>
+                        <ListBox x:Name="Layouts" BorderThickness="0" SelectionChanged="SelectLayout" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="Cursor" Value="Hand"/>
+                                    <Setter Property="Foreground" Value="#203553"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ListBoxItem">
+                                                <Border x:Name="Card" Margin="0,2" Padding="5,2" CornerRadius="7" Background="Transparent" BorderBrush="Transparent" BorderThickness="1">
+                                                    <ContentPresenter/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Card" Property="Background" Value="#F3F7FD"/></Trigger>
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter TargetName="Card" Property="Background" Value="#EAF1FF"/>
+                                                        <Setter TargetName="Card" Property="BorderBrush" Value="#9AB7FF"/>
+                                                        <Setter Property="Foreground" Value="#204DBB"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="6,6">
+                                        <TextBlock Text="{Binding Name}" ToolTip="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding Created,StringFormat={}{0:yyyy-MM-dd HH:mm}}" FontSize="12" Margin="0,4,0,0" Foreground="#526A8A"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </DockPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{DynamicResource Panel}" Padding="16">
+                    <Grid>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                        <TextBlock Text="恢复效果" FontSize="16" FontWeight="SemiBold"/>
+                        <Viewbox Grid.Row="1" Margin="0,12" Stretch="Uniform">
+                            <Canvas x:Name="Map" Background="#EDF2FA" ClipToBounds="True"/>
+                        </Viewbox>
+                        <TextBlock x:Name="Empty" Grid.Row="1" Text="保存第一份布局后，&#10;可以在这里预览恢复效果。" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#627794"/>
+                        <StackPanel Grid.Row="2">
+                            <TextBlock x:Name="Legend" FontSize="12" Foreground="#546984" Margin="0,0,0,5" Text="蓝色为将移动的图标，绿色为固定，灰色为原位。"/>
+                            <TextBlock x:Name="Summary" TextWrapping="Wrap" LineHeight="21" FontSize="13"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+        <Border Grid.Row="2" Background="White" BorderBrush="#DEE5EF" BorderThickness="0,1,0,0" Padding="20,14">
+            <DockPanel>
+                <Button x:Name="Accept" DockPanel.Dock="Right" Click="AcceptClick" Foreground="White" Background="#305FEA" BorderBrush="#305FEA" MinWidth="110"/>
+                <Button DockPanel.Dock="Right" Content="关闭" MinWidth="78" IsCancel="True" Margin="12,0,10,0"/>
+                <TextBlock x:Name="Status" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="#486382" FontSize="13"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

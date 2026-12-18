@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <OutputType>WinExe</OutputType>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>归序</AssemblyName>
+    <RootNamespace>DesktopOrganizer.Windows</RootNamespace>
+    <Product>归序</Product>
+    <AssemblyTitle>归序</AssemblyTitle>
+    <Description>归序 · 桌面图标整理</Description>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <ApplicationIcon>Guixu.ico</ApplicationIcon>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../DesktopOrganizer.Core/DesktopOrganizer.Core.csproj" />
+    <InternalsVisibleTo Include="DesktopOrganizer.Live" />
+    <Resource Include="Guixu.ico" />
+  </ItemGroup>
+</Project>
